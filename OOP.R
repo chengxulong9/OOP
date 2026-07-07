@@ -1,3 +1,4 @@
+# Figure 1
 #install.packages("tidyverse")
 library(tidyverse)
 library(ggsci)
@@ -34,7 +35,7 @@ ggplot(df_long, aes(x = Year, y = Percent, color = Group)) +
   
   geom_line(linewidth = 1.2) +
   geom_point(size = 2.8) +
- 
+  
   geom_text(
     data = rate_df,
     aes(label = label),
@@ -45,9 +46,9 @@ ggplot(df_long, aes(x = Year, y = Percent, color = Group)) +
   
 scale_color_manual(
   values = c(
-    "Low- and lower-middle-income country"  = "#4DBBD5FF",  # 红
-    "Global"                                = "#00A087FF",  # 绿
-    "Upper-middle- and high-income country" = "#3C5488FF"   # 蓝
+    "Low- and lower-middle-income country"  = "#4DBBD5FF",  
+    "Global"                                = "#00A087FF",  
+    "Upper-middle- and high-income country" = "#3C5488FF"   
   )
 ) + 
 
@@ -76,7 +77,7 @@ theme_classic(base_size = 13) +
     axis.title.y = element_text(margin = margin(r = 8))
   )
 ggsave(
-  filename = "D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/decline.png",
+  filename = "D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/Figure 1.png",
   width = 8,
   height = 5,
   dpi = 300
@@ -84,9 +85,9 @@ ggsave(
 
 
 
-##############
+##############Figure 4
 library(readxl)
-forest1<-read_xlsx("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/forest data.xlsx")
+forest1<-read_xlsx("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/Forest data.xlsx")
 names(forest1)
 library(dplyr)
 library(stringr)
@@ -146,6 +147,7 @@ forest1$Subgroup<-ifelse(forest1$Subgroup=="unfavorable","    unfavorable",ifels
   )
 ))
 
+#install.packages("forestploter")
 library(forestploter)
 library(grid)
 #install.packages("extrafont")
@@ -159,7 +161,7 @@ tm <- forest_theme(base_size = 15,
                    axis_lwd = 10) 
 p_1<-forest(forest1[,c(1:7)],
            est = list(forest1$full_beta,forest1$low_beta,forest1$high_beta),       
-           lower = list(forest1$full_lower,forest1$low_lower,forest1$high_lower),     
+           lower = list(forest1$full_lower,forest1$low_lower,forest1$high_lower),    
            upper = list(forest1$full_upper,forest1$low_upper,forest1$high_upper),  
            ci_column =c(3,5,7),
            sizes = 0.7,
@@ -210,20 +212,20 @@ p_1<-add_text(p_1,text = "C",row = 0,col = c(6,7),part = "header",just = "center
               padding=unit(10,"mm"),
               gp = gpar(fontface="bold",fontfamily = "Times New Roman",
                         fontsize=15))
-png("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/forest figure.png", width = 5000, height = 1610, res = 200) 
+png("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/Figure 4.png", width = 5000, height = 1610, res = 200) 
 print(p_1)
 dev.off()
 
-####################
+###################Figure 2
+#install.packages("ggpubr")
 library(ggpubr)
 library(ggrepel)
-
-data <- read.csv("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/EWAS_result_bayes_sig3_FQY.csv",
+data <- read.csv("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/EWAS_result_bayes_sig_scatter.csv",
                  stringsAsFactors = FALSE)
 
 data$Domain <- factor(data$Domain,
-                      levels = c("Health system","Infectious disease","NCD","Nutrition",
-                                 "Health behaviour","Evironment"))
+                      levels = c("Health system","Infectious disease","NCD","Health behaviour",
+                                 "Nutrition","Environment"))
 data <- data[order(data$Domain),]
 
 data$label1 <- as.character(data$label1)
@@ -236,7 +238,6 @@ library(ggplot2)
 library(ggpubr)
 library(ggrepel)
 p1 <- ggplot(data, aes(x = Domain, y = post_prob)) +
-  geom_hline(yintercept = 0.975, linetype = 2, col = "#696969", linewidth = 0.8) +
   geom_label_repel(aes(label = label1), box.padding = 0.6,
                    point.padding = 0.5,
                    min.segment.length = 0.2,
@@ -247,7 +248,7 @@ p1 <- ggplot(data, aes(x = Domain, y = post_prob)) +
                    max.overlaps = Inf,
                    data = data,
                    family = "Times New Roman",
-                   fill = scales::alpha("white", 0.7))+ 
+                   fill = scales::alpha("white", 0.7))+  
   geom_jitter(aes(color = Domain), size = 3.2, width = 0.152) +
   theme_pubclean() +
   theme(
@@ -257,7 +258,7 @@ p1 <- ggplot(data, aes(x = Domain, y = post_prob)) +
     axis.text.x = element_text(angle = 35, vjust = 0.9, hjust = 0.95,
                                size = 16, family = "Times New Roman", face = "bold"),
     axis.text.y = element_text(size = 16, family = "Times New Roman"),
-    legend.position = c(0.9, 0.45),
+    legend.position = c(0.89, 0.10),
     legend.title = element_blank(),
     legend.text = element_text(family = "Times New Roman", size = 12, face = "bold"),
     plot.title = element_text(family = "Times New Roman", size = 18, face = "bold"),
@@ -266,38 +267,28 @@ p1 <- ggplot(data, aes(x = Domain, y = post_prob)) +
   guides(color = guide_legend(
     override.aes = list(shape = 15, size = 6)
   )) +
-  labs(title = "Panel A") +
   ylab("Posterior probability") +
-  scale_y_continuous(limits = c(0.97, 1.002), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(0.972, 1.002), expand = c(0, 0)) +
   scale_color_manual(values = c("#DA7D6E", "#00A087FF", "#6A3D9A", "#B9BB46", "#4DBBD5FF", "#3C5488FF")) 
   
-ggsave("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/scatter.png", plot = p1, width = 17, height = 12, dpi = 300, type = "cairo-png")
+ggsave("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/Figure2.png", plot = p1, width = 17, height = 12, dpi = 300, type = "cairo-png")
 
 write.csv(data,file = "data.csv")
 
 
-########
+######## Figure 3
 #install.packages("readxl")
 library(readxl)
 names(data)
 data$P1<-ifelse(data$coef_mean>0,"detrimental effect",ifelse(
   data$coef_mean<0,"protective effect",NA
 ))
-data1<-subset(data,Domain %in% c("Infectious disease", "NCD","Health behaviour"))
+data1<-subset(data,Domain %in% c("Health system","NCD","Nutrition"))
 table(data1$Short_Label)
-#data1$Short_Label<-ifelse(data1$Short_Label=="Spirits consumption per capita (litres, 15+)",
-#                          "Spirits consumption per capita (litres, aged 15+)",ifelse(
-#                            data1$Short_Label=="Beer consumption per capita (litres, 15+)",
-#                            "Beer consumption per capita (litres, aged 15+)",data1$Short_Label
-#                          ))
-data2<-subset(data,Domain %in% c("Health system","Nutrition","Evironment"))
-#data2$Short_Label<-ifelse(data2$Short_Label=="Thinness in children and adolescents (BMI<-2 SD) (%)",
-#                          "Thinness among children (BMI<-2 SD) (%)",data2$Short_Label)
-rank1<-read_xlsx("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/rank.xlsx",sheet = "Sheet2")
-rank2<-read_xlsx("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/rank.xlsx",sheet = "Sheet3")
 
-#data1$Short_Label <- iconv(data1$Short_Label, from = "UTF-8", to = "ASCII//TRANSLIT", sub = "")
-#rank1$Short_Label <- iconv(rank1$Short_Label, from = "UTF-8", to = "ASCII//TRANSLIT", sub = "")
+data2<-subset(data,Domain %in% c("Infectious disease","Health behaviour","Environment"))
+rank1<-read_xlsx("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/rank.xlsx",sheet = "Sheet1")
+rank2<-read_xlsx("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/rank.xlsx",sheet = "Sheet2")
 
 data1<-data1%>%
   mutate(Short_Label=factor(Short_Label,levels=rank1$Short_Label))
@@ -305,8 +296,8 @@ data2<-data2%>%
   mutate(Short_Label=factor(Short_Label,levels=rank2$Short_Label))
 
 
-
 ############legend
+#install.packages("aplot")
 library(aplot)
 library(ggfun)
 library(ggpubr)
@@ -358,7 +349,7 @@ p2<-ggplot(data=data1,aes(x=Short_Label, y=coef_mean, color=P1))+
         legend.position = "none")+
   scale_y_continuous(
     trans = center_sqrt_trans,
-    breaks = c(-1, -0.5, 0, 0.5, 1),   
+    breaks = c(-1, -0.5, 0, 0.5, 1),  
     labels = c("-1", "-0.5", "0", "0.5", "1"),
     expand = expansion(mult = c(0.02, 0.02))
   ) +
@@ -371,15 +362,17 @@ Type_A <-ggplot(data1,aes(a,Short_Label,fill=Domain))+
   geom_tile() + 
   scale_y_discrete(position="left") +
   theme_minimal()+xlab(NULL) + ylab(NULL) +
-  labs(fill = "Category",title = "Panel B")+
-  scale_fill_manual(values = c("#4DBBD5FF","#00A087FF","#6A3D9A"))+
+  labs(fill = "Category")+
+  scale_fill_manual(values = c("#DA7D6E","#6A3D9A","#4DBBD5FF"))+
   theme(axis.text.y = element_text(size = 12,family="Times New Roman",face = "bold"),
-        legend.position = "none",
+        legend.title = element_text(size = 12, face = "bold", family = "Times New Roman"),
+        legend.text  = element_text(size = 12, family = "Times New Roman"),
+        legend.position = c(0.85, 0.85),
         plot.title = element_text(family="Times New Roman",size = 17,face = "bold"),
         plot.title.position = "plot")
 
 pp2<-insert_left(p2,Type_A,width = 0.04)
-ggsave("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/errorplot1.png", pp2, width = 8, height = 10, dpi = 300)
+ggsave("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/errorplot1.png", pp2, width = 9, height = 10, dpi = 300)
 
 ######error plot2
 data2$Short_Label <- as.character(data2$Short_Label)
@@ -404,7 +397,13 @@ p3<-ggplot(data=data2,aes(x=Short_Label, y=coef_mean, color=P1))+
         axis.title.y = element_blank(),
         axis.line = element_line(),
         legend.position = "none",)+
-  scale_y_continuous(trans = center_sqrt_trans)+
+  scale_y_continuous(
+    trans = center_sqrt_trans,
+    breaks = c(-1, -0.5, 0, 0.5, 1),
+    labels = c("-1", "-0.5", "0", "0.5", "1"),
+    expand = expansion(mult = c(0.02, 0.02))
+  )+
+  expand_limits(y = c(-1, 1))+ 
   geom_hline(yintercept = 0, linetype="dotdash", col="gray")
 data2$a<-" "
 table(data2$Domain)
@@ -414,27 +413,25 @@ Type_B <-ggplot(data2,aes(a,Short_Label,fill=Domain))+
   scale_y_discrete(position="left") +
   theme_minimal()+xlab(NULL) + ylab(NULL) +
   labs(fill = "Category",title = " ")+
-  scale_fill_manual(values = c("#3C5488FF","#DA7D6E","#B9BB46"))+
+  scale_fill_manual(values = c("#00A087FF","#B9BB46","#3C5488FF"))+
   theme(axis.text.y = element_text(size = 12,family="Times New Roman",face = "bold"),
-        legend.position = "none",
+        legend.title = element_text(size = 12, face = "bold", family = "Times New Roman"),
+        legend.text  = element_text(size = 12, family = "Times New Roman"),
+        legend.position = c(0.85, 0.85),
         plot.title = element_text(family="Times New Roman",size = 17,face = "bold"),
         plot.title.position = "plot")
 
 pp3<-insert_left(p3,Type_B,width = 0.04)
-ggsave("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/errorplot2.png", pp3, width = 8, height = 10, dpi = 300)
+ggsave("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/errorplot2.png", pp3, width = 9, height = 10, dpi = 300)
 
-
-#####
+############
 #install.packages("magick")
 library(magick)
-img1 <- image_read("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/scatter.png")
-img2 <- image_read("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/errorplot1.png")
-img3 <- image_read("D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/errorplot2.png")
-img1 <- image_scale(img1, "1830x") 
+img1 <- image_read("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/errorplot1.png")
+img2 <- image_read("D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/errorplot2.png")
+img1 <- image_scale(img1, "915x")
 img2 <- image_scale(img2, "915x")
-img3 <- image_scale(img3, "915x")
-bottom <- image_append(c(img2, img3))  
-final <- image_append(c(img1, bottom), stack = TRUE)
-image_write(final, "D:/OneDrive - King's College London/Shanquan/EWAS/260112-/figure/Figure 2.jpg", format = "jpg")
-image_write(final, "Figure 2.pdf",format = "pdf")
+final <- image_append(c(img1, img2))  
+image_write(final, "D:/Shanquan/EWAS/PM/R&R/Reanalyses_260703/figure/Figure 3.jpg", format = "jpg")
+image_write(final, "Figure 3.pdf",format = "pdf")
 getwd()
